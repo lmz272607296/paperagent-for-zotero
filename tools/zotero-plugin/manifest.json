@@ -1,0 +1,20 @@
+﻿{
+  "manifest_version": 2,
+  "name": "Paper Agent",
+  "version": "0.4.2",
+  "description": "文献阅读助手: 常驻侧栏、词句与全文 PDF 翻译、实时学术检索、发表核验与引用脉络",
+  "author": "EI tools",
+  "homepage_url": "https://arxiv.org",
+  "icons": {
+    "48": "icons/pa.svg",
+    "96": "icons/pa.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "paper-agent@ei.tools",
+      "update_url": "https://example.com/paper-agent/updates.json",
+      "strict_min_version": "7.0",
+      "strict_max_version": "10.*"
+    }
+  }
+}

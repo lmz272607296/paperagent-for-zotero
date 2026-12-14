@@ -1,0 +1,30 @@
+{
+  "domains": [
+    "视觉-语言-动作模型(VLA)",
+    "操作与抓取(Manipulation & Grasping)",
+    "运动与导航(Locomotion & Navigation)",
+    "世界模型(World Models)",
+    "仿真与Sim2Real",
+    "强化学习(RL)",
+    "模仿学习与示教(Imitation Learning)",
+    "感知与表征(Perception & Representation)",
+    "数据与基准(Datasets & Benchmarks)",
+    "多模态基础模型(Foundation Models)",
+    "其他(Other)"
+  ],
+  "method_families": [
+    "扩散策略(Diffusion Policy)",
+    "流匹配策略(Flow Matching)",
+    "自回归Transformer策略",
+    "VLM/LLM规划器",
+    "世界模型规划",
+    "行为克隆/ACT",
+    "模仿学习(其他)",
+    "无模型强化学习",
+    "基于模型的强化学习",
+    "模块化系统工程",
+    "端到端学习系统",
+    "混合方法",
+    "其他"
+  ]
+}

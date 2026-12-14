@@ -1,0 +1,25 @@
+pa-section-header =
+    .label = Paper Agent
+pa-section-icon =
+    .aria-label = Paper Agent
+
+pa-menu-sum =
+    .label = Paper Agent: Summarize Selected
+pa-menu-topo =
+    .label = Paper Agent: Generate Citation Topology
+pa-menu-ask =
+    .label = Paper Agent: Ask AI
+pa-menu-archive =
+    .label = Paper Agent: Archive to Domain Folders
+pa-menu-col-archive =
+    .label = Paper Agent: Archive This Collection
+pa-menu-col-note =
+    .label = Paper Agent: Build/Update Folder Note & Map
+pa-menu-panel =
+    .label = Paper Agent: Open Sidebar
+pa-menu-import =
+    .label = Paper Agent: Import PDFs from paper Folder...
+pa-menu-batch =
+    .label = Paper Agent: Batch Archive Library...
+pa-menu-clean =
+    .label = Paper Agent: Clean Duplicate Outputs

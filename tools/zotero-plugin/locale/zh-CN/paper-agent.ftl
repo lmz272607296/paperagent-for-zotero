@@ -1,0 +1,25 @@
+pa-section-header =
+    .label = Paper Agent 助手
+pa-section-icon =
+    .aria-label = Paper Agent
+
+pa-menu-sum =
+    .label = Paper Agent: AI 精读所选
+pa-menu-topo =
+    .label = Paper Agent: 生成引用拓扑
+pa-menu-ask =
+    .label = Paper Agent: 问 AI
+pa-menu-archive =
+    .label = Paper Agent: 归档到领域文件夹
+pa-menu-col-archive =
+    .label = Paper Agent: 归档该分类到领域文件夹
+pa-menu-col-note =
+    .label = Paper Agent: 生成/更新文件夹说明与拓扑
+pa-menu-panel =
+    .label = Paper Agent: 打开侧栏
+pa-menu-import =
+    .label = Paper Agent: 从 paper 文件夹导入 PDF...
+pa-menu-batch =
+    .label = Paper Agent: 批量归档文献库...
+pa-menu-clean =
+    .label = Paper Agent: 清理重复生成内容

@@ -1,0 +1,12 @@
+const evidence = globalThis.__paPdfAcceptance;
+if (evidence?.status !== "passed") throw new Error("PDF output is not ready");
+const win = Zotero.getMainWindow(), tabs = win.Zotero_Tabs, previous = tabs.selectedID;
+const id = evidence.job.attachments[0].id;
+const reader = await Zotero.Reader.open(id);
+const openedTab = tabs.selectedID;
+const active = Zotero.Reader.getByTabID(openedTab);
+const result = { attachmentID: id, readerItemID: active?.itemID, tabID: openedTab, originalTab: previous, opened: active?.itemID === id };
+if (openedTab !== previous && active?.itemID === id) tabs.close(openedTab);
+tabs.select(previous);
+if (!result.opened) throw new Error("Translated PDF did not open in the native reader");
+return result;

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.mp3 binary
+Zeterotrans/server/** -text
+Zeterotrans/server/*.sh text eol=lf
+Zeterotrans/server/**/*.sh text eol=lf

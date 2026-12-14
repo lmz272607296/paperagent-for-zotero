@@ -1,0 +1,5 @@
+requests>=2.31
+pyzotero>=1.5.20
+networkx>=3.0
+pyvis>=0.3.2
+pypdf>=3.15

@@ -1,0 +1,25 @@
+const api = Zotero.PaperAgent;
+const scope = Cu.getGlobalForObject(api.ui.open);
+const evidence = globalThis.__paPdfAcceptance = { startedAt: new Date().toISOString(), status: "preparing", tasks: {} };
+const fixture = new Zotero.Item("journalArticle");
+fixture.libraryID = Zotero.Libraries.userLibraryID;
+fixture.setField("title", "PA·升级实机验收（临时副本）");
+fixture.setField("abstractNote", "Test fixture containing the first and last pages of DexNDM, for real PDF translation and note-writeback acceptance.");
+fixture.addTag("paper-agent-acceptance-temporary");
+await fixture.saveTx();
+evidence.itemID = fixture.id;
+evidence.itemKey = fixture.key;
+const att = await Zotero.Attachments.linkFromFile({ file: "C:\\EI\\tools\\zotero-plugin\\dist\\pa-upgrade-acceptance.pdf", parentItemID: fixture.id });
+evidence.sourceID = att.id;
+const job = await api.translation.pdf.start({ itemKey: att.key, libraryID: fixture.libraryID, parent: false });
+const duplicate = await api.translation.pdf.start({ itemKey: att.key, libraryID: fixture.libraryID, parent: false });
+evidence.jobID = job.id;
+evidence.deduplicated = duplicate.id === job.id;
+evidence.status = "running";
+evidence.tasks.summary = { status: "running" };
+scope.paSummarizeItem(fixture).then(async result => {
+  const note = Zotero.Items.get(result.note.id);
+  if (!note.parentItemID || !note.getNote().includes("核心问题") || !fixture.getTags().some(t => t.tag === "AI/已精读")) throw new Error("Summary write-back validation failed");
+  evidence.tasks.summary = { status: "passed", noteID: note.id, parentID: note.parentItemID, sections: ["core_problem", "method", "innovations", "conclusions", "limitations"].filter(k => !!result.summary[k]) };
+}).catch(error => evidence.tasks.summary = { status: "failed", error: String(error) });
+return evidence;
